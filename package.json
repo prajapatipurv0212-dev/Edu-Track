@@ -1,0 +1,11 @@
+{
+  "name": "edutrack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EduTrack Student, Faculty & Academic Management System (React + Django REST Framework)",
+  "scripts": {
+    "build": "pip install -r backend/requirements.txt && npm install --prefix frontend --include=dev && npm run build --prefix frontend",
+    "start": "python backend/manage.py runserver 127.0.0.1:5000",
+    "test": "python backend/manage.py test tests"
+  }
+}
