@@ -4,6 +4,7 @@ Creates and seeds backend/db.sqlite3 with all 20 EduTrack tables and demo data.
 import os
 import re
 import sqlite3
+import sys
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -311,6 +312,9 @@ CREATE INDEX idx_audit_entity ON audit_logs(entity_type, entity_id);
 
 
 def main():
+    if '--if-missing' in sys.argv and DB_PATH.exists() and DB_PATH.stat().st_size > 0:
+        print(f'SQLite already exists at {DB_PATH}; skipping seed (--if-missing).')
+        return
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(DB_PATH), timeout=30)
     try:

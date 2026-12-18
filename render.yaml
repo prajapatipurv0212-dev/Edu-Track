@@ -3,7 +3,7 @@ services:
     name: edutrack
     runtime: python
     plan: free
-    buildCommand: pip install -r backend/requirements.txt && python database/init_sqlite.py
+    buildCommand: pip install -r backend/requirements.txt && python database/init_sqlite.py --if-missing
     startCommand: cd backend && gunicorn edutrack_api.wsgi:application --bind 0.0.0.0:$PORT
     healthCheckPath: /api/health
     envVars:

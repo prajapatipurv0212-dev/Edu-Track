@@ -58,8 +58,8 @@ CORS_ALLOWED_ORIGINS = [
 ]
 
 CORS_ALLOWED_ORIGIN_REGEXES = [
-    r'^https://edutrack(?:-[a-z0-9-]+)?\.onrender\.com$',
-    r'^https://edutrack(?:-[a-z0-9-]+)?\.vercel\.app$',
+    r'^https://edu-?track(?:-[a-z0-9-]+)?\.onrender\.com$',
+    r'^https://edu-?track(?:-[a-z0-9-]+)?\.vercel\.app$',
 ]
 CORS_ALLOW_CREDENTIALS = True
 
