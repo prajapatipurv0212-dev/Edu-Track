@@ -294,18 +294,6 @@
               </div>
               <button type="submit" id="loginBtn" class="btn btn-primary fw-semibold py-2">Sign In</button>
             </form>
-
-            <div class="border-top mt-4 pt-3">
-              <div class="d-flex justify-content-between text-muted mb-2" style="font-size:11px">
-                <span class="fw-semibold text-uppercase">Demo Accounts</span>
-                <span>Pass: Demo@123</span>
-              </div>
-              <div class="row g-2">
-                <div class="col-4"><button type="button" class="btn btn-outline-secondary btn-sm w-100 demo-fill" data-email="teacher1@edutrack.edu">Teacher</button></div>
-                <div class="col-4"><button type="button" class="btn btn-outline-secondary btn-sm w-100 demo-fill" data-email="student1@edutrack.edu">Student</button></div>
-                <div class="col-4"><button type="button" class="btn btn-outline-secondary btn-sm w-100 demo-fill" data-email="parent1@edutrack.edu">Parent</button></div>
-              </div>
-            </div>
           </div>
           <p class="text-center text-muted mt-4" style="font-size:12px">EduTrack • Student, Faculty &amp; Academic Management System</p>
         </div>
@@ -315,13 +303,6 @@
     document.getElementById('togglePw').addEventListener('click', () => {
       const inp = document.getElementById('loginPassword');
       inp.type = inp.type === 'password' ? 'text' : 'password';
-    });
-
-    document.querySelectorAll('.demo-fill').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.getElementById('loginEmail').value = btn.dataset.email;
-        document.getElementById('loginPassword').value = 'Demo@123';
-      });
     });
 
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
